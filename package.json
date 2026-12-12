@@ -15,7 +15,7 @@
     "dev": "vite",
     "format": "prettier --write scripts/ src/ test/",
     "gen:icon": "node scripts/gen-icon.mjs",
-    "generate:singbox": "protoc -I vendor/sing-box --es_out=src/api/singbox --es_opt=target=ts daemon/started_service.proto",
+    "generate:singbox": "protoc -I vendor/sing-box --es_out=src/api/singbox --es_opt=target=ts daemon/started_service.proto && prettier --write src/api/singbox/daemon",
     "lint": "eslint . --fix",
     "prepare": "husky",
     "preview": "vite preview",

@@ -4,600 +4,621 @@
 // @generated from file daemon/started_service.proto (package daemon, syntax proto3)
 /* eslint-disable */
 
-import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { EmptySchema } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_empty } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { Message } from '@bufbuild/protobuf'
+import type { GenEnum, GenFile, GenMessage, GenService } from '@bufbuild/protobuf/codegenv2'
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from '@bufbuild/protobuf/codegenv2'
+import type { EmptySchema } from '@bufbuild/protobuf/wkt'
+import { file_google_protobuf_empty } from '@bufbuild/protobuf/wkt'
 
 /**
  * Describes the file daemon/started_service.proto.
  */
-export const file_daemon_started_service: GenFile = /*@__PURE__*/
-  fileDesc("ChxkYWVtb24vc3RhcnRlZF9zZXJ2aWNlLnByb3RvEgZkYWVtb24iLgoHVmVyc2lvbhIPCgd2ZXJzaW9uGAEgASgJEhIKCmFwaVZlcnNpb24YAiABKAUiKgoWU3Vic2NyaWJlU3RhdHVzUmVxdWVzdBIQCghpbnRlcnZhbBgBIAEoAyJ4CgNMb2cSJQoIbWVzc2FnZXMYASADKAsyEy5kYWVtb24uTG9nLk1lc3NhZ2USDQoFcmVzZXQYAiABKAgaOwoHTWVzc2FnZRIfCgVsZXZlbBgBIAEoDjIQLmRhZW1vbi5Mb2dMZXZlbBIPCgdtZXNzYWdlGAIgASgJIsMBCgZTdGF0dXMSDgoGbWVtb3J5GAEgASgEEhIKCmdvcm91dGluZXMYAiABKAUSFQoNY29ubmVjdGlvbnNJbhgDIAEoBRIWCg5jb25uZWN0aW9uc091dBgEIAEoBRIYChB0cmFmZmljQXZhaWxhYmxlGAUgASgIEg4KBnVwbGluaxgGIAEoAxIQCghkb3dubGluaxgHIAEoAxITCgt1cGxpbmtUb3RhbBgIIAEoAxIVCg1kb3dubGlua1RvdGFsGAkgASgDIiYKBkdyb3VwcxIcCgVncm91cBgBIAMoCzINLmRhZW1vbi5Hcm91cCJ8CgVHcm91cBILCgN0YWcYASABKAkSDAoEdHlwZRgCIAEoCRISCgpzZWxlY3RhYmxlGAMgASgIEhAKCHNlbGVjdGVkGAQgASgJEhAKCGlzRXhwYW5kGAUgASgIEiAKBWl0ZW1zGAYgAygLMhEuZGFlbW9uLkdyb3VwSXRlbSJRCglHcm91cEl0ZW0SCwoDdGFnGAEgASgJEgwKBHR5cGUYAiABKAkSEwoLdXJsVGVzdFRpbWUYAyABKAMSFAoMdXJsVGVzdERlbGF5GAQgASgFIiUKDlVSTFRlc3RSZXF1ZXN0EhMKC291dGJvdW5kVGFnGAEgASgJIj4KFVNlbGVjdE91dGJvdW5kUmVxdWVzdBIQCghncm91cFRhZxgBIAEoCRITCgtvdXRib3VuZFRhZxgCIAEoCSIZCglDbGFzaE1vZGUSDAoEbW9kZRgDIAEoCSI4Cg9DbGFzaE1vZGVTdGF0dXMSEAoIbW9kZUxpc3QYASADKAkSEwoLY3VycmVudE1vZGUYAiABKAkiLwobU3Vic2NyaWJlQ29ubmVjdGlvbnNSZXF1ZXN0EhAKCGludGVydmFsGAEgASgDIq4BCg9Db25uZWN0aW9uRXZlbnQSKQoEdHlwZRgBIAEoDjIbLmRhZW1vbi5Db25uZWN0aW9uRXZlbnRUeXBlEgoKAmlkGAIgASgJEiYKCmNvbm5lY3Rpb24YAyABKAsyEi5kYWVtb24uQ29ubmVjdGlvbhITCgt1cGxpbmtEZWx0YRgEIAEoAxIVCg1kb3dubGlua0RlbHRhGAUgASgDEhAKCGNsb3NlZEF0GAYgASgDIkoKEENvbm5lY3Rpb25FdmVudHMSJwoGZXZlbnRzGAEgAygLMhcuZGFlbW9uLkNvbm5lY3Rpb25FdmVudBINCgVyZXNldBgCIAEoCCKzAwoKQ29ubmVjdGlvbhIKCgJpZBgBIAEoCRIPCgdpbmJvdW5kGAIgASgJEhMKC2luYm91bmRUeXBlGAMgASgJEhEKCWlwVmVyc2lvbhgEIAEoBRIPCgduZXR3b3JrGAUgASgJEg4KBnNvdXJjZRgGIAEoCRITCgtkZXN0aW5hdGlvbhgHIAEoCRIOCgZkb21haW4YCCABKAkSEAoIcHJvdG9jb2wYCSABKAkSDAoEdXNlchgKIAEoCRIUCgxmcm9tT3V0Ym91bmQYCyABKAkSEQoJY3JlYXRlZEF0GAwgASgDEhAKCGNsb3NlZEF0GA0gASgDEg4KBnVwbGluaxgOIAEoAxIQCghkb3dubGluaxgPIAEoAxITCgt1cGxpbmtUb3RhbBgQIAEoAxIVCg1kb3dubGlua1RvdGFsGBEgASgDEgwKBHJ1bGUYEiABKAkSEAoIb3V0Ym91bmQYEyABKAkSFAoMb3V0Ym91bmRUeXBlGBQgASgJEhEKCWNoYWluTGlzdBgVIAMoCRIoCgtwcm9jZXNzSW5mbxgWIAEoCzITLmRhZW1vbi5Qcm9jZXNzSW5mbyJtCgtQcm9jZXNzSW5mbxIRCglwcm9jZXNzSWQYASABKA0SDgoGdXNlcklkGAIgASgFEhAKCHVzZXJOYW1lGAMgASgJEhMKC3Byb2Nlc3NQYXRoGAQgASgJEhQKDHBhY2thZ2VOYW1lcxgFIAMoCSIkChZDbG9zZUNvbm5lY3Rpb25SZXF1ZXN0EgoKAmlkGAEgASgJIjQKDE91dGJvdW5kTGlzdBIkCglvdXRib3VuZHMYASADKAsyES5kYWVtb24uR3JvdXBJdGVtKlUKCExvZ0xldmVsEgkKBVBBTklDEAASCQoFRkFUQUwQARIJCgVFUlJPUhACEggKBFdBUk4QAxIICgRJTkZPEAQSCQoFREVCVUcQBRIJCgVUUkFDRRAGKmkKE0Nvbm5lY3Rpb25FdmVudFR5cGUSGAoUQ09OTkVDVElPTl9FVkVOVF9ORVcQABIbChdDT05ORUNUSU9OX0VWRU5UX1VQREFURRABEhsKF0NPTk5FQ1RJT05fRVZFTlRfQ0xPU0VEEAIyjgcKDlN0YXJ0ZWRTZXJ2aWNlEjcKCkdldFZlcnNpb24SFi5nb29nbGUucHJvdG9idWYuRW1wdHkaDy5kYWVtb24uVmVyc2lvbiIAEjcKDFN1YnNjcmliZUxvZxIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eRoLLmRhZW1vbi5Mb2ciADABEj0KCUNsZWFyTG9ncxIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eRoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIAEkUKD1N1YnNjcmliZVN0YXR1cxIeLmRhZW1vbi5TdWJzY3JpYmVTdGF0dXNSZXF1ZXN0Gg4uZGFlbW9uLlN0YXR1cyIAMAESPQoPU3Vic2NyaWJlR3JvdXBzEhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5Gg4uZGFlbW9uLkdyb3VwcyIAMAESRwoSR2V0Q2xhc2hNb2RlU3RhdHVzEhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5GhcuZGFlbW9uLkNsYXNoTW9kZVN0YXR1cyIAEjsKDFNldENsYXNoTW9kZRIRLmRhZW1vbi5DbGFzaE1vZGUaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiABI7CgdVUkxUZXN0EhYuZGFlbW9uLlVSTFRlc3RSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASSQoOU2VsZWN0T3V0Ym91bmQSHS5kYWVtb24uU2VsZWN0T3V0Ym91bmRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASWQoUU3Vic2NyaWJlQ29ubmVjdGlvbnMSIy5kYWVtb24uU3Vic2NyaWJlQ29ubmVjdGlvbnNSZXF1ZXN0GhguZGFlbW9uLkNvbm5lY3Rpb25FdmVudHMiADABEksKD0Nsb3NlQ29ubmVjdGlvbhIeLmRhZW1vbi5DbG9zZUNvbm5lY3Rpb25SZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASRwoTQ2xvc2VBbGxDb25uZWN0aW9ucxIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eRoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIAEkYKElN1YnNjcmliZU91dGJvdW5kcxIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eRoULmRhZW1vbi5PdXRib3VuZExpc3QiADABYgZwcm90bzM", [file_google_protobuf_empty]);
+export const file_daemon_started_service: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    'ChxkYWVtb24vc3RhcnRlZF9zZXJ2aWNlLnByb3RvEgZkYWVtb24iLgoHVmVyc2lvbhIPCgd2ZXJzaW9uGAEgASgJEhIKCmFwaVZlcnNpb24YAiABKAUiKgoWU3Vic2NyaWJlU3RhdHVzUmVxdWVzdBIQCghpbnRlcnZhbBgBIAEoAyJ4CgNMb2cSJQoIbWVzc2FnZXMYASADKAsyEy5kYWVtb24uTG9nLk1lc3NhZ2USDQoFcmVzZXQYAiABKAgaOwoHTWVzc2FnZRIfCgVsZXZlbBgBIAEoDjIQLmRhZW1vbi5Mb2dMZXZlbBIPCgdtZXNzYWdlGAIgASgJIsMBCgZTdGF0dXMSDgoGbWVtb3J5GAEgASgEEhIKCmdvcm91dGluZXMYAiABKAUSFQoNY29ubmVjdGlvbnNJbhgDIAEoBRIWCg5jb25uZWN0aW9uc091dBgEIAEoBRIYChB0cmFmZmljQXZhaWxhYmxlGAUgASgIEg4KBnVwbGluaxgGIAEoAxIQCghkb3dubGluaxgHIAEoAxITCgt1cGxpbmtUb3RhbBgIIAEoAxIVCg1kb3dubGlua1RvdGFsGAkgASgDIiYKBkdyb3VwcxIcCgVncm91cBgBIAMoCzINLmRhZW1vbi5Hcm91cCJ8CgVHcm91cBILCgN0YWcYASABKAkSDAoEdHlwZRgCIAEoCRISCgpzZWxlY3RhYmxlGAMgASgIEhAKCHNlbGVjdGVkGAQgASgJEhAKCGlzRXhwYW5kGAUgASgIEiAKBWl0ZW1zGAYgAygLMhEuZGFlbW9uLkdyb3VwSXRlbSJRCglHcm91cEl0ZW0SCwoDdGFnGAEgASgJEgwKBHR5cGUYAiABKAkSEwoLdXJsVGVzdFRpbWUYAyABKAMSFAoMdXJsVGVzdERlbGF5GAQgASgFIiUKDlVSTFRlc3RSZXF1ZXN0EhMKC291dGJvdW5kVGFnGAEgASgJIj4KFVNlbGVjdE91dGJvdW5kUmVxdWVzdBIQCghncm91cFRhZxgBIAEoCRITCgtvdXRib3VuZFRhZxgCIAEoCSIZCglDbGFzaE1vZGUSDAoEbW9kZRgDIAEoCSI4Cg9DbGFzaE1vZGVTdGF0dXMSEAoIbW9kZUxpc3QYASADKAkSEwoLY3VycmVudE1vZGUYAiABKAkiLwobU3Vic2NyaWJlQ29ubmVjdGlvbnNSZXF1ZXN0EhAKCGludGVydmFsGAEgASgDIq4BCg9Db25uZWN0aW9uRXZlbnQSKQoEdHlwZRgBIAEoDjIbLmRhZW1vbi5Db25uZWN0aW9uRXZlbnRUeXBlEgoKAmlkGAIgASgJEiYKCmNvbm5lY3Rpb24YAyABKAsyEi5kYWVtb24uQ29ubmVjdGlvbhITCgt1cGxpbmtEZWx0YRgEIAEoAxIVCg1kb3dubGlua0RlbHRhGAUgASgDEhAKCGNsb3NlZEF0GAYgASgDIkoKEENvbm5lY3Rpb25FdmVudHMSJwoGZXZlbnRzGAEgAygLMhcuZGFlbW9uLkNvbm5lY3Rpb25FdmVudBINCgVyZXNldBgCIAEoCCKzAwoKQ29ubmVjdGlvbhIKCgJpZBgBIAEoCRIPCgdpbmJvdW5kGAIgASgJEhMKC2luYm91bmRUeXBlGAMgASgJEhEKCWlwVmVyc2lvbhgEIAEoBRIPCgduZXR3b3JrGAUgASgJEg4KBnNvdXJjZRgGIAEoCRITCgtkZXN0aW5hdGlvbhgHIAEoCRIOCgZkb21haW4YCCABKAkSEAoIcHJvdG9jb2wYCSABKAkSDAoEdXNlchgKIAEoCRIUCgxmcm9tT3V0Ym91bmQYCyABKAkSEQoJY3JlYXRlZEF0GAwgASgDEhAKCGNsb3NlZEF0GA0gASgDEg4KBnVwbGluaxgOIAEoAxIQCghkb3dubGluaxgPIAEoAxITCgt1cGxpbmtUb3RhbBgQIAEoAxIVCg1kb3dubGlua1RvdGFsGBEgASgDEgwKBHJ1bGUYEiABKAkSEAoIb3V0Ym91bmQYEyABKAkSFAoMb3V0Ym91bmRUeXBlGBQgASgJEhEKCWNoYWluTGlzdBgVIAMoCRIoCgtwcm9jZXNzSW5mbxgWIAEoCzITLmRhZW1vbi5Qcm9jZXNzSW5mbyJtCgtQcm9jZXNzSW5mbxIRCglwcm9jZXNzSWQYASABKA0SDgoGdXNlcklkGAIgASgFEhAKCHVzZXJOYW1lGAMgASgJEhMKC3Byb2Nlc3NQYXRoGAQgASgJEhQKDHBhY2thZ2VOYW1lcxgFIAMoCSIkChZDbG9zZUNvbm5lY3Rpb25SZXF1ZXN0EgoKAmlkGAEgASgJIjQKDE91dGJvdW5kTGlzdBIkCglvdXRib3VuZHMYASADKAsyES5kYWVtb24uR3JvdXBJdGVtKlUKCExvZ0xldmVsEgkKBVBBTklDEAASCQoFRkFUQUwQARIJCgVFUlJPUhACEggKBFdBUk4QAxIICgRJTkZPEAQSCQoFREVCVUcQBRIJCgVUUkFDRRAGKmkKE0Nvbm5lY3Rpb25FdmVudFR5cGUSGAoUQ09OTkVDVElPTl9FVkVOVF9ORVcQABIbChdDT05ORUNUSU9OX0VWRU5UX1VQREFURRABEhsKF0NPTk5FQ1RJT05fRVZFTlRfQ0xPU0VEEAIyjgcKDlN0YXJ0ZWRTZXJ2aWNlEjcKCkdldFZlcnNpb24SFi5nb29nbGUucHJvdG9idWYuRW1wdHkaDy5kYWVtb24uVmVyc2lvbiIAEjcKDFN1YnNjcmliZUxvZxIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eRoLLmRhZW1vbi5Mb2ciADABEj0KCUNsZWFyTG9ncxIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eRoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIAEkUKD1N1YnNjcmliZVN0YXR1cxIeLmRhZW1vbi5TdWJzY3JpYmVTdGF0dXNSZXF1ZXN0Gg4uZGFlbW9uLlN0YXR1cyIAMAESPQoPU3Vic2NyaWJlR3JvdXBzEhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5Gg4uZGFlbW9uLkdyb3VwcyIAMAESRwoSR2V0Q2xhc2hNb2RlU3RhdHVzEhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5GhcuZGFlbW9uLkNsYXNoTW9kZVN0YXR1cyIAEjsKDFNldENsYXNoTW9kZRIRLmRhZW1vbi5DbGFzaE1vZGUaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiABI7CgdVUkxUZXN0EhYuZGFlbW9uLlVSTFRlc3RSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASSQoOU2VsZWN0T3V0Ym91bmQSHS5kYWVtb24uU2VsZWN0T3V0Ym91bmRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASWQoUU3Vic2NyaWJlQ29ubmVjdGlvbnMSIy5kYWVtb24uU3Vic2NyaWJlQ29ubmVjdGlvbnNSZXF1ZXN0GhguZGFlbW9uLkNvbm5lY3Rpb25FdmVudHMiADABEksKD0Nsb3NlQ29ubmVjdGlvbhIeLmRhZW1vbi5DbG9zZUNvbm5lY3Rpb25SZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IgASRwoTQ2xvc2VBbGxDb25uZWN0aW9ucxIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eRoWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eSIAEkYKElN1YnNjcmliZU91dGJvdW5kcxIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eRoULmRhZW1vbi5PdXRib3VuZExpc3QiADABYgZwcm90bzM',
+    [file_google_protobuf_empty],
+  )
 
 /**
  * @generated from message daemon.Version
  */
-export type Version = Message<"daemon.Version"> & {
+export type Version = Message<'daemon.Version'> & {
   /**
    * @generated from field: string version = 1;
    */
-  version: string;
+  version: string
 
   /**
    * @generated from field: int32 apiVersion = 2;
    */
-  apiVersion: number;
-};
+  apiVersion: number
+}
 
 /**
  * Describes the message daemon.Version.
  * Use `create(VersionSchema)` to create a new message.
  */
-export const VersionSchema: GenMessage<Version> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 0);
+export const VersionSchema: GenMessage<Version> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 0)
 
 /**
  * @generated from message daemon.SubscribeStatusRequest
  */
-export type SubscribeStatusRequest = Message<"daemon.SubscribeStatusRequest"> & {
+export type SubscribeStatusRequest = Message<'daemon.SubscribeStatusRequest'> & {
   /**
    * @generated from field: int64 interval = 1;
    */
-  interval: bigint;
-};
+  interval: bigint
+}
 
 /**
  * Describes the message daemon.SubscribeStatusRequest.
  * Use `create(SubscribeStatusRequestSchema)` to create a new message.
  */
-export const SubscribeStatusRequestSchema: GenMessage<SubscribeStatusRequest> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 1);
+export const SubscribeStatusRequestSchema: GenMessage<SubscribeStatusRequest> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 1)
 
 /**
  * @generated from message daemon.Log
  */
-export type Log = Message<"daemon.Log"> & {
+export type Log = Message<'daemon.Log'> & {
   /**
    * @generated from field: repeated daemon.Log.Message messages = 1;
    */
-  messages: Log_Message[];
+  messages: Log_Message[]
 
   /**
    * @generated from field: bool reset = 2;
    */
-  reset: boolean;
-};
+  reset: boolean
+}
 
 /**
  * Describes the message daemon.Log.
  * Use `create(LogSchema)` to create a new message.
  */
-export const LogSchema: GenMessage<Log> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 2);
+export const LogSchema: GenMessage<Log> = /*@__PURE__*/ messageDesc(file_daemon_started_service, 2)
 
 /**
  * @generated from message daemon.Log.Message
  */
-export type Log_Message = Message<"daemon.Log.Message"> & {
+export type Log_Message = Message<'daemon.Log.Message'> & {
   /**
    * @generated from field: daemon.LogLevel level = 1;
    */
-  level: LogLevel;
+  level: LogLevel
 
   /**
    * @generated from field: string message = 2;
    */
-  message: string;
-};
+  message: string
+}
 
 /**
  * Describes the message daemon.Log.Message.
  * Use `create(Log_MessageSchema)` to create a new message.
  */
-export const Log_MessageSchema: GenMessage<Log_Message> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 2, 0);
+export const Log_MessageSchema: GenMessage<Log_Message> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 2, 0)
 
 /**
  * @generated from message daemon.Status
  */
-export type Status = Message<"daemon.Status"> & {
+export type Status = Message<'daemon.Status'> & {
   /**
    * @generated from field: uint64 memory = 1;
    */
-  memory: bigint;
+  memory: bigint
 
   /**
    * @generated from field: int32 goroutines = 2;
    */
-  goroutines: number;
+  goroutines: number
 
   /**
    * @generated from field: int32 connectionsIn = 3;
    */
-  connectionsIn: number;
+  connectionsIn: number
 
   /**
    * @generated from field: int32 connectionsOut = 4;
    */
-  connectionsOut: number;
+  connectionsOut: number
 
   /**
    * @generated from field: bool trafficAvailable = 5;
    */
-  trafficAvailable: boolean;
+  trafficAvailable: boolean
 
   /**
    * @generated from field: int64 uplink = 6;
    */
-  uplink: bigint;
+  uplink: bigint
 
   /**
    * @generated from field: int64 downlink = 7;
    */
-  downlink: bigint;
+  downlink: bigint
 
   /**
    * @generated from field: int64 uplinkTotal = 8;
    */
-  uplinkTotal: bigint;
+  uplinkTotal: bigint
 
   /**
    * @generated from field: int64 downlinkTotal = 9;
    */
-  downlinkTotal: bigint;
-};
+  downlinkTotal: bigint
+}
 
 /**
  * Describes the message daemon.Status.
  * Use `create(StatusSchema)` to create a new message.
  */
-export const StatusSchema: GenMessage<Status> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 3);
+export const StatusSchema: GenMessage<Status> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 3)
 
 /**
  * @generated from message daemon.Groups
  */
-export type Groups = Message<"daemon.Groups"> & {
+export type Groups = Message<'daemon.Groups'> & {
   /**
    * @generated from field: repeated daemon.Group group = 1;
    */
-  group: Group[];
-};
+  group: Group[]
+}
 
 /**
  * Describes the message daemon.Groups.
  * Use `create(GroupsSchema)` to create a new message.
  */
-export const GroupsSchema: GenMessage<Groups> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 4);
+export const GroupsSchema: GenMessage<Groups> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 4)
 
 /**
  * @generated from message daemon.Group
  */
-export type Group = Message<"daemon.Group"> & {
+export type Group = Message<'daemon.Group'> & {
   /**
    * @generated from field: string tag = 1;
    */
-  tag: string;
+  tag: string
 
   /**
    * @generated from field: string type = 2;
    */
-  type: string;
+  type: string
 
   /**
    * @generated from field: bool selectable = 3;
    */
-  selectable: boolean;
+  selectable: boolean
 
   /**
    * @generated from field: string selected = 4;
    */
-  selected: string;
+  selected: string
 
   /**
    * @generated from field: bool isExpand = 5;
    */
-  isExpand: boolean;
+  isExpand: boolean
 
   /**
    * @generated from field: repeated daemon.GroupItem items = 6;
    */
-  items: GroupItem[];
-};
+  items: GroupItem[]
+}
 
 /**
  * Describes the message daemon.Group.
  * Use `create(GroupSchema)` to create a new message.
  */
-export const GroupSchema: GenMessage<Group> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 5);
+export const GroupSchema: GenMessage<Group> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 5)
 
 /**
  * @generated from message daemon.GroupItem
  */
-export type GroupItem = Message<"daemon.GroupItem"> & {
+export type GroupItem = Message<'daemon.GroupItem'> & {
   /**
    * @generated from field: string tag = 1;
    */
-  tag: string;
+  tag: string
 
   /**
    * @generated from field: string type = 2;
    */
-  type: string;
+  type: string
 
   /**
    * @generated from field: int64 urlTestTime = 3;
    */
-  urlTestTime: bigint;
+  urlTestTime: bigint
 
   /**
    * @generated from field: int32 urlTestDelay = 4;
    */
-  urlTestDelay: number;
-};
+  urlTestDelay: number
+}
 
 /**
  * Describes the message daemon.GroupItem.
  * Use `create(GroupItemSchema)` to create a new message.
  */
-export const GroupItemSchema: GenMessage<GroupItem> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 6);
+export const GroupItemSchema: GenMessage<GroupItem> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 6)
 
 /**
  * @generated from message daemon.URLTestRequest
  */
-export type URLTestRequest = Message<"daemon.URLTestRequest"> & {
+export type URLTestRequest = Message<'daemon.URLTestRequest'> & {
   /**
    * @generated from field: string outboundTag = 1;
    */
-  outboundTag: string;
-};
+  outboundTag: string
+}
 
 /**
  * Describes the message daemon.URLTestRequest.
  * Use `create(URLTestRequestSchema)` to create a new message.
  */
-export const URLTestRequestSchema: GenMessage<URLTestRequest> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 7);
+export const URLTestRequestSchema: GenMessage<URLTestRequest> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 7)
 
 /**
  * @generated from message daemon.SelectOutboundRequest
  */
-export type SelectOutboundRequest = Message<"daemon.SelectOutboundRequest"> & {
+export type SelectOutboundRequest = Message<'daemon.SelectOutboundRequest'> & {
   /**
    * @generated from field: string groupTag = 1;
    */
-  groupTag: string;
+  groupTag: string
 
   /**
    * @generated from field: string outboundTag = 2;
    */
-  outboundTag: string;
-};
+  outboundTag: string
+}
 
 /**
  * Describes the message daemon.SelectOutboundRequest.
  * Use `create(SelectOutboundRequestSchema)` to create a new message.
  */
-export const SelectOutboundRequestSchema: GenMessage<SelectOutboundRequest> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 8);
+export const SelectOutboundRequestSchema: GenMessage<SelectOutboundRequest> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 8)
 
 /**
  * @generated from message daemon.ClashMode
  */
-export type ClashMode = Message<"daemon.ClashMode"> & {
+export type ClashMode = Message<'daemon.ClashMode'> & {
   /**
    * @generated from field: string mode = 3;
    */
-  mode: string;
-};
+  mode: string
+}
 
 /**
  * Describes the message daemon.ClashMode.
  * Use `create(ClashModeSchema)` to create a new message.
  */
-export const ClashModeSchema: GenMessage<ClashMode> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 9);
+export const ClashModeSchema: GenMessage<ClashMode> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 9)
 
 /**
  * @generated from message daemon.ClashModeStatus
  */
-export type ClashModeStatus = Message<"daemon.ClashModeStatus"> & {
+export type ClashModeStatus = Message<'daemon.ClashModeStatus'> & {
   /**
    * @generated from field: repeated string modeList = 1;
    */
-  modeList: string[];
+  modeList: string[]
 
   /**
    * @generated from field: string currentMode = 2;
    */
-  currentMode: string;
-};
+  currentMode: string
+}
 
 /**
  * Describes the message daemon.ClashModeStatus.
  * Use `create(ClashModeStatusSchema)` to create a new message.
  */
-export const ClashModeStatusSchema: GenMessage<ClashModeStatus> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 10);
+export const ClashModeStatusSchema: GenMessage<ClashModeStatus> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 10)
 
 /**
  * @generated from message daemon.SubscribeConnectionsRequest
  */
-export type SubscribeConnectionsRequest = Message<"daemon.SubscribeConnectionsRequest"> & {
+export type SubscribeConnectionsRequest = Message<'daemon.SubscribeConnectionsRequest'> & {
   /**
    * @generated from field: int64 interval = 1;
    */
-  interval: bigint;
-};
+  interval: bigint
+}
 
 /**
  * Describes the message daemon.SubscribeConnectionsRequest.
  * Use `create(SubscribeConnectionsRequestSchema)` to create a new message.
  */
-export const SubscribeConnectionsRequestSchema: GenMessage<SubscribeConnectionsRequest> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 11);
+export const SubscribeConnectionsRequestSchema: GenMessage<SubscribeConnectionsRequest> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 11)
 
 /**
  * @generated from message daemon.ConnectionEvent
  */
-export type ConnectionEvent = Message<"daemon.ConnectionEvent"> & {
+export type ConnectionEvent = Message<'daemon.ConnectionEvent'> & {
   /**
    * @generated from field: daemon.ConnectionEventType type = 1;
    */
-  type: ConnectionEventType;
+  type: ConnectionEventType
 
   /**
    * @generated from field: string id = 2;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: daemon.Connection connection = 3;
    */
-  connection?: Connection | undefined;
+  connection?: Connection | undefined
 
   /**
    * @generated from field: int64 uplinkDelta = 4;
    */
-  uplinkDelta: bigint;
+  uplinkDelta: bigint
 
   /**
    * @generated from field: int64 downlinkDelta = 5;
    */
-  downlinkDelta: bigint;
+  downlinkDelta: bigint
 
   /**
    * @generated from field: int64 closedAt = 6;
    */
-  closedAt: bigint;
-};
+  closedAt: bigint
+}
 
 /**
  * Describes the message daemon.ConnectionEvent.
  * Use `create(ConnectionEventSchema)` to create a new message.
  */
-export const ConnectionEventSchema: GenMessage<ConnectionEvent> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 12);
+export const ConnectionEventSchema: GenMessage<ConnectionEvent> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 12)
 
 /**
  * @generated from message daemon.ConnectionEvents
  */
-export type ConnectionEvents = Message<"daemon.ConnectionEvents"> & {
+export type ConnectionEvents = Message<'daemon.ConnectionEvents'> & {
   /**
    * @generated from field: repeated daemon.ConnectionEvent events = 1;
    */
-  events: ConnectionEvent[];
+  events: ConnectionEvent[]
 
   /**
    * @generated from field: bool reset = 2;
    */
-  reset: boolean;
-};
+  reset: boolean
+}
 
 /**
  * Describes the message daemon.ConnectionEvents.
  * Use `create(ConnectionEventsSchema)` to create a new message.
  */
-export const ConnectionEventsSchema: GenMessage<ConnectionEvents> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 13);
+export const ConnectionEventsSchema: GenMessage<ConnectionEvents> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 13)
 
 /**
  * @generated from message daemon.Connection
  */
-export type Connection = Message<"daemon.Connection"> & {
+export type Connection = Message<'daemon.Connection'> & {
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string inbound = 2;
    */
-  inbound: string;
+  inbound: string
 
   /**
    * @generated from field: string inboundType = 3;
    */
-  inboundType: string;
+  inboundType: string
 
   /**
    * @generated from field: int32 ipVersion = 4;
    */
-  ipVersion: number;
+  ipVersion: number
 
   /**
    * @generated from field: string network = 5;
    */
-  network: string;
+  network: string
 
   /**
    * @generated from field: string source = 6;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: string destination = 7;
    */
-  destination: string;
+  destination: string
 
   /**
    * @generated from field: string domain = 8;
    */
-  domain: string;
+  domain: string
 
   /**
    * @generated from field: string protocol = 9;
    */
-  protocol: string;
+  protocol: string
 
   /**
    * @generated from field: string user = 10;
    */
-  user: string;
+  user: string
 
   /**
    * @generated from field: string fromOutbound = 11;
    */
-  fromOutbound: string;
+  fromOutbound: string
 
   /**
    * @generated from field: int64 createdAt = 12;
    */
-  createdAt: bigint;
+  createdAt: bigint
 
   /**
    * @generated from field: int64 closedAt = 13;
    */
-  closedAt: bigint;
+  closedAt: bigint
 
   /**
    * @generated from field: int64 uplink = 14;
    */
-  uplink: bigint;
+  uplink: bigint
 
   /**
    * @generated from field: int64 downlink = 15;
    */
-  downlink: bigint;
+  downlink: bigint
 
   /**
    * @generated from field: int64 uplinkTotal = 16;
    */
-  uplinkTotal: bigint;
+  uplinkTotal: bigint
 
   /**
    * @generated from field: int64 downlinkTotal = 17;
    */
-  downlinkTotal: bigint;
+  downlinkTotal: bigint
 
   /**
    * @generated from field: string rule = 18;
    */
-  rule: string;
+  rule: string
 
   /**
    * @generated from field: string outbound = 19;
    */
-  outbound: string;
+  outbound: string
 
   /**
    * @generated from field: string outboundType = 20;
    */
-  outboundType: string;
+  outboundType: string
 
   /**
    * @generated from field: repeated string chainList = 21;
    */
-  chainList: string[];
+  chainList: string[]
 
   /**
    * @generated from field: daemon.ProcessInfo processInfo = 22;
    */
-  processInfo?: ProcessInfo | undefined;
-};
+  processInfo?: ProcessInfo | undefined
+}
 
 /**
  * Describes the message daemon.Connection.
  * Use `create(ConnectionSchema)` to create a new message.
  */
-export const ConnectionSchema: GenMessage<Connection> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 14);
+export const ConnectionSchema: GenMessage<Connection> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 14)
 
 /**
  * @generated from message daemon.ProcessInfo
  */
-export type ProcessInfo = Message<"daemon.ProcessInfo"> & {
+export type ProcessInfo = Message<'daemon.ProcessInfo'> & {
   /**
    * @generated from field: uint32 processId = 1;
    */
-  processId: number;
+  processId: number
 
   /**
    * @generated from field: int32 userId = 2;
    */
-  userId: number;
+  userId: number
 
   /**
    * @generated from field: string userName = 3;
    */
-  userName: string;
+  userName: string
 
   /**
    * @generated from field: string processPath = 4;
    */
-  processPath: string;
+  processPath: string
 
   /**
    * @generated from field: repeated string packageNames = 5;
    */
-  packageNames: string[];
-};
+  packageNames: string[]
+}
 
 /**
  * Describes the message daemon.ProcessInfo.
  * Use `create(ProcessInfoSchema)` to create a new message.
  */
-export const ProcessInfoSchema: GenMessage<ProcessInfo> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 15);
+export const ProcessInfoSchema: GenMessage<ProcessInfo> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 15)
 
 /**
  * @generated from message daemon.CloseConnectionRequest
  */
-export type CloseConnectionRequest = Message<"daemon.CloseConnectionRequest"> & {
+export type CloseConnectionRequest = Message<'daemon.CloseConnectionRequest'> & {
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
-};
+  id: string
+}
 
 /**
  * Describes the message daemon.CloseConnectionRequest.
  * Use `create(CloseConnectionRequestSchema)` to create a new message.
  */
-export const CloseConnectionRequestSchema: GenMessage<CloseConnectionRequest> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 16);
+export const CloseConnectionRequestSchema: GenMessage<CloseConnectionRequest> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 16)
 
 /**
  * @generated from message daemon.OutboundList
  */
-export type OutboundList = Message<"daemon.OutboundList"> & {
+export type OutboundList = Message<'daemon.OutboundList'> & {
   /**
    * @generated from field: repeated daemon.GroupItem outbounds = 1;
    */
-  outbounds: GroupItem[];
-};
+  outbounds: GroupItem[]
+}
 
 /**
  * Describes the message daemon.OutboundList.
  * Use `create(OutboundListSchema)` to create a new message.
  */
-export const OutboundListSchema: GenMessage<OutboundList> = /*@__PURE__*/
-  messageDesc(file_daemon_started_service, 17);
+export const OutboundListSchema: GenMessage<OutboundList> =
+  /*@__PURE__*/
+  messageDesc(file_daemon_started_service, 17)
 
 /**
  * @generated from enum daemon.LogLevel
@@ -642,8 +663,9 @@ export enum LogLevel {
 /**
  * Describes the enum daemon.LogLevel.
  */
-export const LogLevelSchema: GenEnum<LogLevel> = /*@__PURE__*/
-  enumDesc(file_daemon_started_service, 0);
+export const LogLevelSchema: GenEnum<LogLevel> =
+  /*@__PURE__*/
+  enumDesc(file_daemon_started_service, 0)
 
 /**
  * @generated from enum daemon.ConnectionEventType
@@ -668,8 +690,9 @@ export enum ConnectionEventType {
 /**
  * Describes the enum daemon.ConnectionEventType.
  */
-export const ConnectionEventTypeSchema: GenEnum<ConnectionEventType> = /*@__PURE__*/
-  enumDesc(file_daemon_started_service, 1);
+export const ConnectionEventTypeSchema: GenEnum<ConnectionEventType> =
+  /*@__PURE__*/
+  enumDesc(file_daemon_started_service, 1)
 
 /**
  * @generated from service daemon.StartedService
@@ -679,106 +702,104 @@ export const StartedService: GenService<{
    * @generated from rpc daemon.StartedService.GetVersion
    */
   getVersion: {
-    methodKind: "unary";
-    input: typeof EmptySchema;
-    output: typeof VersionSchema;
-  },
+    methodKind: 'unary'
+    input: typeof EmptySchema
+    output: typeof VersionSchema
+  }
   /**
    * @generated from rpc daemon.StartedService.SubscribeLog
    */
   subscribeLog: {
-    methodKind: "server_streaming";
-    input: typeof EmptySchema;
-    output: typeof LogSchema;
-  },
+    methodKind: 'server_streaming'
+    input: typeof EmptySchema
+    output: typeof LogSchema
+  }
   /**
    * @generated from rpc daemon.StartedService.ClearLogs
    */
   clearLogs: {
-    methodKind: "unary";
-    input: typeof EmptySchema;
-    output: typeof EmptySchema;
-  },
+    methodKind: 'unary'
+    input: typeof EmptySchema
+    output: typeof EmptySchema
+  }
   /**
    * @generated from rpc daemon.StartedService.SubscribeStatus
    */
   subscribeStatus: {
-    methodKind: "server_streaming";
-    input: typeof SubscribeStatusRequestSchema;
-    output: typeof StatusSchema;
-  },
+    methodKind: 'server_streaming'
+    input: typeof SubscribeStatusRequestSchema
+    output: typeof StatusSchema
+  }
   /**
    * @generated from rpc daemon.StartedService.SubscribeGroups
    */
   subscribeGroups: {
-    methodKind: "server_streaming";
-    input: typeof EmptySchema;
-    output: typeof GroupsSchema;
-  },
+    methodKind: 'server_streaming'
+    input: typeof EmptySchema
+    output: typeof GroupsSchema
+  }
   /**
    * @generated from rpc daemon.StartedService.GetClashModeStatus
    */
   getClashModeStatus: {
-    methodKind: "unary";
-    input: typeof EmptySchema;
-    output: typeof ClashModeStatusSchema;
-  },
+    methodKind: 'unary'
+    input: typeof EmptySchema
+    output: typeof ClashModeStatusSchema
+  }
   /**
    * @generated from rpc daemon.StartedService.SetClashMode
    */
   setClashMode: {
-    methodKind: "unary";
-    input: typeof ClashModeSchema;
-    output: typeof EmptySchema;
-  },
+    methodKind: 'unary'
+    input: typeof ClashModeSchema
+    output: typeof EmptySchema
+  }
   /**
    * @generated from rpc daemon.StartedService.URLTest
    */
   uRLTest: {
-    methodKind: "unary";
-    input: typeof URLTestRequestSchema;
-    output: typeof EmptySchema;
-  },
+    methodKind: 'unary'
+    input: typeof URLTestRequestSchema
+    output: typeof EmptySchema
+  }
   /**
    * @generated from rpc daemon.StartedService.SelectOutbound
    */
   selectOutbound: {
-    methodKind: "unary";
-    input: typeof SelectOutboundRequestSchema;
-    output: typeof EmptySchema;
-  },
+    methodKind: 'unary'
+    input: typeof SelectOutboundRequestSchema
+    output: typeof EmptySchema
+  }
   /**
    * @generated from rpc daemon.StartedService.SubscribeConnections
    */
   subscribeConnections: {
-    methodKind: "server_streaming";
-    input: typeof SubscribeConnectionsRequestSchema;
-    output: typeof ConnectionEventsSchema;
-  },
+    methodKind: 'server_streaming'
+    input: typeof SubscribeConnectionsRequestSchema
+    output: typeof ConnectionEventsSchema
+  }
   /**
    * @generated from rpc daemon.StartedService.CloseConnection
    */
   closeConnection: {
-    methodKind: "unary";
-    input: typeof CloseConnectionRequestSchema;
-    output: typeof EmptySchema;
-  },
+    methodKind: 'unary'
+    input: typeof CloseConnectionRequestSchema
+    output: typeof EmptySchema
+  }
   /**
    * @generated from rpc daemon.StartedService.CloseAllConnections
    */
   closeAllConnections: {
-    methodKind: "unary";
-    input: typeof EmptySchema;
-    output: typeof EmptySchema;
-  },
+    methodKind: 'unary'
+    input: typeof EmptySchema
+    output: typeof EmptySchema
+  }
   /**
    * @generated from rpc daemon.StartedService.SubscribeOutbounds
    */
   subscribeOutbounds: {
-    methodKind: "server_streaming";
-    input: typeof EmptySchema;
-    output: typeof OutboundListSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_daemon_started_service, 0);
-
+    methodKind: 'server_streaming'
+    input: typeof EmptySchema
+    output: typeof OutboundListSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_daemon_started_service, 0)
