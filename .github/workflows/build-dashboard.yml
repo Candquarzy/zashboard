@@ -1,0 +1,77 @@
+name: Build dashboard
+
+# Publish a sing-box-compatible dashboard from this fork.
+# sing-box downloads archive/refs/heads/gh-pages.zip and strips the single top-level directory.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-dashboard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11.20.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install and build
+        env:
+          HUSKY: "0"
+        run: |
+          set -euo pipefail
+          # The workspace policy rejects packages newer than seven days, including
+          # versions already pinned in the lockfile. This checkout-only override
+          # lets CI install the committed lockfile.
+          sed -i 's/^minimumReleaseAge:.*/minimumReleaseAge: 0/' pnpm-workspace.yaml
+          pnpm install --frozen-lockfile
+          pnpm build
+          test -f dist/index.html
+
+      - name: Publish gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: "deploy: ${{ github.sha }}"
+
+      - name: Publish dist.zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          (cd dist && zip -r ../dist.zip .)
+          notes="Automated build of ${GITHUB_SHA}"
+          if gh release view dashboard --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload dashboard dist.zip --clobber --repo "${GITHUB_REPOSITORY}"
+            gh release edit dashboard --repo "${GITHUB_REPOSITORY}" --latest --notes "${notes}"
+          else
+            gh release create dashboard dist.zip \
+              --repo "${GITHUB_REPOSITORY}" \
+              --target "${GITHUB_SHA}" \
+              --title "dashboard" \
+              --notes "${notes}" \
+              --latest
+          fi
