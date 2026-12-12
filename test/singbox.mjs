@@ -16,9 +16,6 @@ const binary = process.env.SING_BOX_BIN || 'sing-box'
 const version = execFileSync(binary, ['version'], { encoding: 'utf8' }).split('\n')[0]
 const host = '127.0.0.1'
 const dir = await mkdtemp(join(tmpdir(), 'zashboard-singbox-'))
-const api = await findFreePort()
-const inbound = await findFreePort()
-const origin = 'http://' + host + ':' + api
 let hits = 0
 let responseTime = 35
 const target = createServer((req, res) => {
@@ -27,6 +24,11 @@ const target = createServer((req, res) => {
 })
 await new Promise((done) => target.listen(0, host, done))
 const destination = host + ':' + target.address().port
+// findFreePort releases its socket, so the OS can immediately reuse that port.
+const api = await findFreePort()
+let inbound = await findFreePort()
+while (inbound === api) inbound = await findFreePort()
+const origin = 'http://' + host + ':' + api
 
 // No Clash listener. Both the URL test and the long-lived connection stay local.
 const config = {
