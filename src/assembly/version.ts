@@ -1,6 +1,7 @@
 import DaeLogo from '@/assets/images/dae.jpg'
 import HonkLogo from '@/assets/images/honk.svg'
 import MetacubexLogo from '@/assets/images/metacubex.jpg'
+import SingboxLogo from '@/assets/images/sing-box.svg'
 import { MIHOMO, MIHOMO_CHANNEL } from '@/constant'
 import { fetchWithLocalCache } from '@/helper/cache'
 import { getRequestErrorMessage } from '@/helper/request-error'
@@ -27,6 +28,7 @@ export type BackendProbe = {
 export const backendProbe = ref<BackendProbe | undefined>()
 
 const detectCore = (versionString: string): Core => {
+  if (activeBackend.value?.type === 'singbox') return Core.Singbox
   if (/\bhonk\b/i.test(versionString)) return Core.Honk
   if (activeBackend.value?.type === 'dae') return Core.Dae
   if (!versionString) return Core.Unknown
@@ -35,6 +37,8 @@ const detectCore = (versionString: string): Core => {
 
 export const coreBrand = computed(() => {
   switch (core.value) {
+    case Core.Singbox:
+      return { logo: SingboxLogo, url: 'https://github.com/SagerNet/sing-box' }
     case Core.Honk:
       return { logo: HonkLogo, url: 'https://github.com/Glassyiris/honk' }
     case Core.Dae:

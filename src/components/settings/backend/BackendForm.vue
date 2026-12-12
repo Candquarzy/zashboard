@@ -108,6 +108,7 @@ const model = defineModel<Omit<Backend, 'uuid'>>({ required: true })
 
 const backendTypeOptions = [
   { value: 'clash' as BackendType, label: 'Clash' },
+  { value: 'singbox' as BackendType, label: 'sing-box' },
   { value: 'dae' as BackendType, label: 'dae' },
 ]
 

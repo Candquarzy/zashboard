@@ -24,12 +24,15 @@ export const defaultConfig: Config = {
 export const configs = ref<Config>({ ...defaultConfig })
 
 export const fetchConfigs = async () => {
-  configs.value = await driver().config.fetch()
+  const current = driver()
+  const next = await current.config.fetch()
+  if (current === driver()) configs.value = next
 }
 
 export const updateConfigs = async (cfg: Record<string, string | boolean | object | number>) => {
-  await driver().config.patch(cfg)
-  fetchConfigs()
+  const current = driver()
+  await current.config.patch(cfg)
+  if (current === driver()) await fetchConfigs()
 }
 
 export const reloadConfigs = () => driver().config.reload()

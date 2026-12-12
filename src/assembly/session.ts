@@ -1,7 +1,7 @@
 import { activeBackend } from '@/store/setup'
 import { watch } from 'vue'
 import { can } from './backend'
-import { fetchConfigs } from './config'
+import { configs, defaultConfig, fetchConfigs } from './config'
 import { initConnections, stopConnections } from './connections'
 import { fetchDaeRuntime } from './dae'
 import { driver } from './driver'
@@ -48,6 +48,7 @@ let generation = 0
 
 export const startBackendSession = async () => {
   const session = ++generation
+  configs.value = { ...defaultConfig }
   stopProxies()
   stopConnections()
   stopLogs()
@@ -63,7 +64,7 @@ export const startBackendSession = async () => {
   await probeActiveBackend().catch(() => {})
   if (session !== generation) return
 
-  fetchConfigs()
+  fetchConfigs().catch(() => {})
   initProxies()
   fetchRules()
   initConnections()

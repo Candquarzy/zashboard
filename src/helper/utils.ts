@@ -132,12 +132,17 @@ const getUrlQuery = () => {
   return query
 }
 
+const backendType = (query: URLSearchParams): BackendType => {
+  const type = query.get('type')
+  return type === 'singbox' || type === 'dae' ? type : 'clash'
+}
+
 const getBackendFromQuery = (
   query: URLSearchParams,
   host: string,
   port: string,
 ): Omit<Backend, 'uuid'> => ({
-  type: (query.get('type') === 'dae' ? 'dae' : 'clash') as BackendType,
+  type: backendType(query),
   protocol: getProtocolFromQuery(query),
   secondaryPath: query.get('secondaryPath') || '',
   host,
@@ -162,8 +167,14 @@ export const getOriginBackend = () => {
 
   if (protocol !== 'http:' && protocol !== 'https:') return null
 
+  const query = getUrlQuery()
+  // The native API serves the dashboard at /dashboard/ on its own listener.
+  const prefix = window.location.pathname.match(/^(.*)\/dashboard\/(?:index\.html)?$/)?.[1]
+  if (prefix !== undefined && !query.has('type')) query.set('type', 'singbox')
+  if (prefix && backendType(query) === 'singbox' && !query.has('secondaryPath'))
+    query.set('secondaryPath', prefix)
   return {
-    ...getBackendFromQuery(getUrlQuery(), hostname, port || (protocol === 'https:' ? '443' : '80')),
+    ...getBackendFromQuery(query, hostname, port || (protocol === 'https:' ? '443' : '80')),
     protocol: protocol.slice(0, -1),
   }
 }

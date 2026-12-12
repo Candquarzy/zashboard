@@ -1,3 +1,4 @@
+import { can } from '@/assembly/backend'
 import { ROUTE_NAME } from '@/constant'
 import { resolvePageTransition } from '@/helper/page-transition'
 import { getLabelFromBackend } from '@/helper/utils'
@@ -80,6 +81,8 @@ const setTitleByName = (name: string | symbol | undefined) => {
 }
 
 router.beforeEach((to, from) => {
+  if (activeBackend.value && to.name === ROUTE_NAME.rules && !can('rules'))
+    return { name: ROUTE_NAME.proxies }
   resolvePageTransition(to, from)
 
   if (!activeBackend.value && to.name !== ROUTE_NAME.setup) {
@@ -89,6 +92,12 @@ router.beforeEach((to, from) => {
 
 router.afterEach((to) => {
   setTitleByName(to.name)
+})
+
+watch(activeBackend, (backend) => {
+  if (backend && router.currentRoute.value.name === ROUTE_NAME.rules && !can('rules')) {
+    router.replace({ name: ROUTE_NAME.proxies })
+  }
 })
 
 watch([language, activeBackend], () => {

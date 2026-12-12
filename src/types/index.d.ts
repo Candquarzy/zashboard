@@ -2,7 +2,7 @@ import type { Connection as WireConnection } from '@/api/singbox/daemon/started_
 import type { DaeConnectionRawMessage } from './dae'
 export * from './dae'
 
-export type BackendType = 'clash' | 'dae'
+export type BackendType = 'clash' | 'dae' | 'singbox'
 
 export type Backend = {
   type: BackendType

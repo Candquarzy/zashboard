@@ -7,6 +7,7 @@ export enum Core {
   Mihomo = 'mihomo',
   Honk = 'honk',
   Dae = 'dae',
+  Singbox = 'singbox',
   Unknown = 'unknown',
 }
 
@@ -35,6 +36,8 @@ export type Cap =
   | 'independentLatency'
   | 'coreUpdateCheck'
   | 'configPatch'
+  | 'rules'
+  | 'modeSwitch'
   | 'traceLogLevel'
   | 'silentLogLevel'
   | 'runtimeStats'
@@ -84,6 +87,8 @@ const clashCaps = computed<Caps>(() => {
     independentLatency: mihomoOrForkCore,
     coreUpdateCheck: mihomo,
     configPatch: mihomo,
+    rules: true,
+    modeSwitch: mihomo,
 
     traceLogLevel: honk,
     silentLogLevel: mihomo,
@@ -108,6 +113,7 @@ const daeCaps = computed<Caps>(() => {
   const settingFields = resources?.runtime_settings?.fields ?? []
 
   return {
+    rules: true,
     reloadConfigs: resources?.reload?.available === true,
     updateGeoDatabase: resources?.geodata?.can_update === true,
 
@@ -144,9 +150,19 @@ const daeCaps = computed<Caps>(() => {
   }
 })
 
-const soft = computed<Caps>(() =>
-  activeBackend.value?.type === 'dae' ? daeCaps.value : clashCaps.value,
-)
+const singboxCaps: Caps = {
+  modeSwitch: true,
+  traceLogLevel: true,
+  silentLogLevel: true,
+  latencyTest: true,
+  nodeLatencyTest: true,
+  connectionsClose: true,
+}
+
+const soft = computed<Caps>(() => {
+  if (activeBackend.value?.type === 'singbox') return singboxCaps
+  return activeBackend.value?.type === 'dae' ? daeCaps.value : clashCaps.value
+})
 
 export const can = (cap: Cap): boolean => {
   if (!activeBackend.value) return false

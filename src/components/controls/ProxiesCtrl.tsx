@@ -12,6 +12,7 @@ import { useCtrlsBar } from '@/composables/use-ctrls-bar'
 import { PROXY_SORT_TYPE, PROXY_TAB_TYPE, ROUTE_NAME, SETTINGS_MENU_KEY } from '@/constant'
 import { renderProxiesPageItems } from '@/helper/proxies'
 import { isProxyNodeSearchMode, toggleProxySearchMode } from '@/helper/proxy-search'
+import { notifyRequestError } from '@/helper/request-error'
 import { getMinCardWidth } from '@/helper/utils'
 import { proxiesFilter, proxiesTabShow } from '@/store/proxies'
 import { isProxyFolderModeActive } from '@/store/proxy-folders'
@@ -92,7 +93,7 @@ export default defineComponent({
     })
 
     const handlerModeChange = (mode: string) => {
-      updateConfigs({ mode })
+      updateConfigs({ mode }).catch(notifyRequestError)
     }
 
     const handlerClickLatencyTestAll = async () => {
@@ -164,11 +165,10 @@ export default defineComponent({
             <ArrowPathIcon class={['h-4 w-4', isUpgrading.value && 'animate-spin']} />
           </button>
         )
-      const modeSelect = configs.value && can('configPatch') && (
+      const modeSelect = configs.value && can('modeSwitch') && modeList.value.length > 0 && (
         <SelectInput
           class={['select select-sm', isLargeCtrlsBar.value ? 'min-w-40' : 'min-w-24']}
           modelValue={configs.value.mode}
-          onUpdate:modelValue={(value) => (configs.value!.mode = value as string)}
           onChange={(value) => handlerModeChange(value as string)}
           options={modeList.value.map((value) => ({
             value,

@@ -85,7 +85,9 @@ const defaultForm: SetupForm = {
 
 const urlBackend = getBackendFromUrl()
 const originBackend = !urlBackend && backendList.value.length === 0 ? getOriginBackend() : null
-const form = ref<SetupForm>({ ...(originBackend ?? defaultForm) })
+// Native endpoints must not also probe the default Clash listener.
+const fallback = originBackend?.type === 'singbox' ? originBackend : defaultForm
+const form = ref<SetupForm>({ ...(urlBackend ?? originBackend ?? defaultForm) })
 
 const reachability = useBackendReachability(form)
 
@@ -172,13 +174,13 @@ const autoDetect = async (candidates: SetupForm[]) => {
   if (controller.signal.aborted) return
   controller.abort()
 
-  form.value = { ...(detected?.backend ?? defaultForm) }
+  form.value = { ...(detected?.backend ?? fallback) }
   if (detected?.ok) await login(detected.backend)
 }
 
 if (urlBackend) {
   handleSubmit(urlBackend)
 } else if (backendList.value.length === 0) {
-  autoDetect(originBackend ? [originBackend, defaultForm] : [defaultForm])
+  autoDetect(originBackend && originBackend !== fallback ? [originBackend, fallback] : [fallback])
 }
 </script>
