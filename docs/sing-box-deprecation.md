@@ -1,3 +1,5 @@
+> 历史记录。以下内容为上游 3.23.0 的说明，本分支已恢复 [sing-box 原生 API 支持](./sing-box.md)。
+
 # 结束对 sing-box 的支持
 
 zashboard 将在3.23.0版本移除对 sing-box 的支持，包括 sing-box 原生 gRPC API 以及

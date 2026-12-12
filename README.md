@@ -5,6 +5,12 @@
   <img src="./readme/mobile.png" height="300">
 </p>
 
+## sing-box 1.14+
+
+本分支支持 [sing-box 原生 API](./docs/sing-box.md)，可直接连接 `services[].type = "api"`。请使用本仓库构建的面板。
+
+This fork supports sing-box via native gRPC-Web. See the [setup guide](./docs/sing-box.md). Build this fork to use the native driver.
+
 ## **Requirement**
 
 Browser support
@@ -21,11 +27,7 @@ Going offline soon
 
 ## **Download**
 
-You can download the zashboard files here:
-
-> [!WARNING]
-> Support for sing-box has been removed. [Learn more about this
-> decision](./docs/sing-box-deprecation.md).
+The following links point to upstream builds. For native sing-box support, use [this fork's build instructions](./docs/sing-box.md).
 
 release:
 
@@ -83,10 +85,10 @@ http://host:port/#/setup?hostname=ipordomain&port=9090&secret=123456
    - The legacy `http` / `https` flag params (e.g. `?http=1`) are still supported for backward compatibility, but `protocol` takes precedence when both are present.
 
 2. **`hostname`**
-   - The Clash API's IP or domain.
+   - The backend IP or domain.
 
 3. **`port`**
-   - The Clash API port.
+   - The backend port.
 
 4. **`secondaryPath`**
    - Optional path appended to the base URL.
@@ -101,7 +103,14 @@ http://host:port/#/setup?hostname=ipordomain&port=9090&secret=123456
 7. **`disableTunMode`**
    - Set '1' to hide tun switch
 
+8. **`type`**
+   - Use `singbox` for the native sing-box API, `dae` for dae or `clash` for Clash-compatible servers.
+
 #### Automatic backend connection
+
+At `/dashboard/` the default is the same-origin sing-box API. To override this, specify `?type=clash` or `?type=dae`. Native setup never falls back to a Clash listener.
+
+#### Default Clash setup on other paths
 
 When no backends have been saved and `hostname` is not specified in the URL query, zashboard tries to connect to the Clash API at the page's origin (the same protocol, hostname, and port). This applies to pages served over HTTP or HTTPS. The `protocol` and `port` URL parameters do not change this address. URL parameters such as `secret`, `label`, `type`, `disableUpgradeCore`, and `disableTunMode` also apply to the detected backend.
 
