@@ -7,7 +7,7 @@ import { fetchDaeRuntime } from './dae'
 import { driver } from './driver'
 import { initLogs, stopLogs } from './logs'
 import { initSatistic, stopSatistic } from './overview'
-import { fetchProxies } from './proxies'
+import { fetchProxies, initProxies, stopProxies } from './proxies'
 import { fetchRules } from './rules'
 import { probeActiveBackend } from './version'
 
@@ -44,7 +44,11 @@ const initEvents = () => {
   })
 }
 
+let generation = 0
+
 export const startBackendSession = async () => {
+  const session = ++generation
+  stopProxies()
   stopConnections()
   stopLogs()
   stopSatistic()
@@ -57,9 +61,10 @@ export const startBackendSession = async () => {
   }
 
   await probeActiveBackend().catch(() => {})
+  if (session !== generation) return
 
   fetchConfigs()
-  fetchProxies()
+  initProxies()
   fetchRules()
   initConnections()
   initLogs()

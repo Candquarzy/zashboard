@@ -26,6 +26,7 @@ export interface Subscription {
 }
 
 export interface ProxiesPayload {
+  groupNames?: string[]
   proxies: Record<string, Proxy>
   providers: ProxyProvider[]
 }
@@ -120,6 +121,7 @@ export interface EventsDriver {
 }
 
 export interface ProxiesDriver {
+  subscribe?(publish: (snapshot: ProxiesPayload) => void): Subscription
   fetch(): Promise<ProxiesPayload>
   select(group: string, name: string): Promise<void>
   clearFixed(group: string): Promise<void>

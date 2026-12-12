@@ -41,6 +41,10 @@ const getRenderProxyGroups = () => {
     return []
   }
 
+  // A native group named GLOBAL is an ordinary selector.
+  if (!proxyMap.value[GLOBAL] || proxyGroupList.value.includes(GLOBAL)) {
+    return filterProxyGroups(proxyGroupList.value)
+  }
   if (displayGlobalByMode.value) {
     if (configs.value?.mode.toUpperCase() === GLOBAL) {
       return filterProxyGroups(getProxyGroupChains(GLOBAL), false)

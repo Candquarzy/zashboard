@@ -1,5 +1,5 @@
 import { activeConnections, connectionAccessor, disconnectById } from '@/assembly/connections'
-import { driver } from '@/assembly/driver'
+import { driver, type ProxiesPayload, type Subscription } from '@/assembly/driver'
 import { GLOBAL, IPV6_TEST_URL, NOT_CONNECTED, PROXY_TYPE } from '@/constant'
 import { notifyRequestError } from '@/helper/request-error'
 import { automaticDisconnection, iconReflectList, IPv6test } from '@/store/settings'
@@ -15,19 +15,32 @@ const getIPv6FromExtra = (proxy: Proxy) => {
   return (last(ipv6History)?.delay ?? NOT_CONNECTED) > NOT_CONNECTED
 }
 
-let fetchTime = 0
+let revision = 0
+let stream: Subscription | undefined
+
+export const stopProxies = () => {
+  revision++
+  stream?.close()
+  stream = undefined
+  proxyGroupList.value = []
+  proxyMap.value = {}
+  proxyProviederList.value = []
+}
+
+export const initProxies = () => {
+  const { subscribe } = driver().proxies
+  if (subscribe) stream = subscribe(publishProxies)
+  else void fetchProxies()
+}
 
 export const fetchProxies = async () => {
-  const nowTime = Date.now()
+  const request = ++revision
+  const payload = await driver().proxies.fetch()
+  if (request === revision) publishProxies(payload)
+}
 
-  fetchTime = nowTime
-
-  const { proxies, providers } = await driver().proxies.fetch()
-
-  if (fetchTime !== nowTime) {
-    return
-  }
-
+const publishProxies = ({ proxies, providers, groupNames }: ProxiesPayload) => {
+  revision++
   const sortIndex = proxies[GLOBAL]?.all ?? []
   const allProviderProxies: Record<string, Proxy> = {}
 
@@ -42,24 +55,26 @@ export const fetchProxies = async () => {
     ...allProviderProxies,
     ...proxies,
   }
-  proxyGroupList.value = Object.values(proxies)
-    .filter((proxy) => proxy.all?.length && proxy.name !== GLOBAL)
-    .sort((prev, next) => {
-      const prevIndex = sortIndex.indexOf(prev.name)
-      const nextIndex = sortIndex.indexOf(next.name)
+  proxyGroupList.value =
+    groupNames ??
+    Object.values(proxies)
+      .filter((proxy) => proxy.all?.length && proxy.name !== GLOBAL)
+      .sort((prev, next) => {
+        const prevIndex = sortIndex.indexOf(prev.name)
+        const nextIndex = sortIndex.indexOf(next.name)
 
-      if (prevIndex === -1 && nextIndex === -1) {
-        return 0
-      }
-      if (prevIndex === -1) {
-        return 1
-      }
-      if (nextIndex === -1) {
-        return -1
-      }
-      return prevIndex - nextIndex
-    })
-    .map((proxy) => proxy.name)
+        if (prevIndex === -1 && nextIndex === -1) {
+          return 0
+        }
+        if (prevIndex === -1) {
+          return 1
+        }
+        if (nextIndex === -1) {
+          return -1
+        }
+        return prevIndex - nextIndex
+      })
+      .map((proxy) => proxy.name)
 
   proxyProviederList.value = providers
 
@@ -89,13 +104,16 @@ export const handlerProxySelect = async (proxyGroupName: string, proxyName: stri
   try {
     const proxyGroup = proxyMap.value[proxyGroupName]
 
+    if (!proxyGroup || proxyGroup.selectable === false) return
     if (proxyGroup.type.toLowerCase() === PROXY_TYPE.LoadBalance) return
     if (proxyGroup.now === proxyName) {
       await fetchProxies()
       if (proxyGroup.now === proxyName) return
     }
 
-    await driver().proxies.select(proxyGroupName, proxyName)
+    const current = driver()
+    await current.proxies.select(proxyGroupName, proxyName)
+    if (driver() !== current || !proxyMap.value[proxyGroupName]) return
     proxyMap.value[proxyGroupName].now = proxyName
 
     if (automaticDisconnection.value) {
