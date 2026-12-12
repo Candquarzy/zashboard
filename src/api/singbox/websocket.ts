@@ -1,10 +1,8 @@
 import type { DescMessage, MessageInitShape, MessageShape } from '@bufbuild/protobuf'
 import { create, fromBinary, toBinary } from '@bufbuild/protobuf'
 
-// Bidirectional gRPC streaming over the improbable-eng/grpc-web
-// "grpc-websockets" subprotocol that the sing-box API service accepts.
-// ConnectRPC's grpc-web transport can't do client/bidi streaming, so the
-// terminal (Tailscale SSH) needs this WebSocket-based transport.
+// The native API accepts the improbable-eng/grpc-web "grpc-websockets"
+// subprotocol on the same endpoint as unary requests.
 // Ported from sing-box-dashboard (src/api/websocket.ts).
 
 export interface GrpcStatus {

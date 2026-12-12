@@ -45,6 +45,7 @@ const config = {
     { type: 'selector', tag: 'Native-Group', outbounds: ['Node-A', 'Node-B'] },
     { type: 'direct', tag: 'Node-A' },
     { type: 'direct', tag: 'Node-B' },
+    { type: 'direct', tag: 'Standalone' },
     {
       type: 'urltest',
       tag: 'Local-Test',
@@ -141,6 +142,11 @@ try {
     header +
       "?.innerText.includes('Node-B') && calls.includes('/daemon.StartedService/SelectOutbound')",
   )
+  const standalone = "document.querySelector('[data-group-name=Outbounds] .collapse-motion-header')"
+  await expect('ungrouped outbounds accessible', '!!' + standalone)
+  await evaluate(standalone + '.click()')
+  await expect('ungrouped node visible', "document.body.innerText.includes('Standalone')")
+  await evaluate(standalone + '.click()')
   responseTime = 200
   const initial = hits
   await evaluate("document.querySelector('[data-group-name=Local-Test] .latency-tag').click()")

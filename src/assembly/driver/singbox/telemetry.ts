@@ -68,7 +68,6 @@ export const createLogs = (client: SingboxClient): LogsDriver => ({
         .filter((m) => m.level <= threshold)
         .map((m) => ({
           type: levels[m.level],
-           
           payload: m.message.replace(/\u001b\[[\d;]*m/g, ''),
         }))
       onBatch(batch, reset)

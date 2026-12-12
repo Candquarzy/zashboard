@@ -42,11 +42,15 @@ const latencyTestForSingle = async (proxyName: string, url: string, timeout: num
     }
   }
 
-  return await testNodeLatency(independentLatencyTest.value ? proxyName : now, url, timeout)
+  return await testNodeLatency(
+    independentLatencyTest.value && can('independentLatency') ? proxyName : now,
+    url,
+    timeout,
+  )
 }
 
 const getNameForNotification = (name: string, url: string) => {
-  if (independentLatencyTest.value) {
+  if (independentLatencyTest.value && can('independentLatency')) {
     return `${name}\n@${url}`
   }
 
@@ -149,15 +153,18 @@ export const proxyGroupLatencyTest = async (proxyGroupName: string) => {
   if (!can('latencyTest')) return
 
   const proxyNode = proxyMap.value[proxyGroupName]
+  if (!proxyNode) return
   const all = (proxyNode.all ?? []).filter(isLatencyTestable)
   const url = getTestUrl(proxyGroupName)
 
   if (
-    speedtestMode.value === SPEEDTEST_MODE.DASHBOARD &&
-    can('nodeLatencyTest') &&
-    [PROXY_TYPE.Selector, PROXY_TYPE.LoadBalance, PROXY_TYPE.Smart].includes(
-      proxyNode.type.toLowerCase() as PROXY_TYPE,
-    )
+    proxyNode.displayOnly ||
+    (!driver().proxies.preferGroupTest &&
+      speedtestMode.value === SPEEDTEST_MODE.DASHBOARD &&
+      can('nodeLatencyTest') &&
+      [PROXY_TYPE.Selector, PROXY_TYPE.LoadBalance, PROXY_TYPE.Smart].includes(
+        proxyNode.type.toLowerCase() as PROXY_TYPE,
+      ))
   ) {
     if (proxyNode.fixed) {
       driver()
@@ -217,7 +224,7 @@ export const proxyGroupLatencyTest = async (proxyGroupName: string) => {
 export const allProxiesLatencyTest = async () => {
   if (!can('latencyTest')) return
 
-  if (independentLatencyTest.value || !can('nodeLatencyTest') || driver().proxies.subscribe) {
+  if (independentLatencyTest.value || !can('nodeLatencyTest') || driver().proxies.preferGroupTest) {
     const limit = pLimit(3)
 
     return await Promise.all(

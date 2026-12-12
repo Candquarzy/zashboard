@@ -62,6 +62,7 @@ export type Proxy = {
   icon: string
   hidden?: boolean
   selectable?: boolean
+  displayOnly?: boolean
   testUrl?: string
   'dialer-proxy'?: string
   'provider-name'?: string

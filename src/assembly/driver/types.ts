@@ -121,6 +121,7 @@ export interface EventsDriver {
 }
 
 export interface ProxiesDriver {
+  preferGroupTest?: boolean
   subscribe?(publish: (snapshot: ProxiesPayload) => void): Subscription
   fetch(): Promise<ProxiesPayload>
   select(group: string, name: string): Promise<void>

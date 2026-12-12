@@ -43,6 +43,7 @@
 </template>
 
 <script setup lang="ts">
+import { can } from '@/assembly/backend'
 import { smartWeightsMap } from '@/assembly/proxies'
 import { PROXY_CARD_SIZE, PROXY_SORT_TYPE } from '@/constant'
 import { checkTruncation } from '@/helper/tooltip'
@@ -81,7 +82,8 @@ const typeDescription = computed(() => {
   const type = typeFormatter(node.value.type)
   const smartUsage = smartWeightsMap.value[props.groupName ?? '']?.[props.name]
   const smartDesc = smartUsage ? t(smartUsage) : ''
-  const isV6 = IPv6test.value && getIPv6ByName(node.value.name) ? 'IPv6' : ''
+  const isV6 =
+    can('customTestUrl') && IPv6test.value && getIPv6ByName(node.value.name) ? 'IPv6' : ''
   const isUDP = node.value.udp ? (node.value.xudp ? 'xudp' : 'udp') : ''
 
   return [type, isUDP, smartDesc, isV6].filter(Boolean).join(isSmallCard.value ? '/' : ' / ')

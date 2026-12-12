@@ -38,6 +38,7 @@ export function createSingboxDriver(backend: Backend): Driver {
         // This optional mode RPC is part of daemon.StartedService.
         try {
           const { modeList, currentMode } = await rpc.getClashModeStatus({})
+          if (modeList.length < 2) return { ...defaultConfig, mode: currentMode }
           return { ...defaultConfig, mode: currentMode, 'mode-list': modeList, modes: modeList }
         } catch (error) {
           if (ConnectError.from(error).code !== Code.NotFound) throw error

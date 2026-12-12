@@ -1,5 +1,6 @@
 import type { SingboxClient } from '@/api/singbox/client'
 import { StartedService, type Group, type GroupItem } from '@/api/singbox/daemon/started_service_pb'
+import { i18n } from '@/i18n'
 import type { Proxy } from '@/types'
 import type { ProxiesDriver, ProxiesPayload } from '../types'
 
@@ -37,7 +38,28 @@ export const createProxies = (client: SingboxClient): ProxiesDriver => {
         icon: '',
       }
     }
-    return { proxies, providers: [], groupNames: groups.map((g) => g.tag) }
+    // A config may contain only individual outbounds. Keep those nodes
+    // visible without inventing a selector or submitting its name to the API.
+    const groupNames = groups.map((g) => g.tag)
+    const grouped = new Set([...groupNames, ...groups.flatMap((g) => g.items.map((i) => i.tag))])
+    const standalone = outbounds.map((o) => o.tag).filter((tag) => !grouped.has(tag))
+    if (standalone.length) {
+      let name = i18n.global.t('honkStatsOutbounds')
+      while (proxies[name]) name += ' ·'
+      proxies[name] = {
+        name,
+        type: 'sing-box',
+        all: standalone,
+        now: '',
+        selectable: false,
+        displayOnly: true,
+        history: [],
+        extra: {},
+        icon: '',
+      }
+      groupNames.push(name)
+    }
+    return { proxies, providers: [], groupNames }
   }
 
   // URLTest only starts a job. Correlate subsequent pushes with the tested
@@ -81,6 +103,7 @@ export const createProxies = (client: SingboxClient): ProxiesDriver => {
   }
 
   return {
+    preferGroupTest: true,
     subscribe(publish) {
       const update = () => {
         items = new Map(outbounds.map((item) => [item.tag, item]))

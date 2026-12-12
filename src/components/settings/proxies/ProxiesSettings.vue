@@ -75,7 +75,10 @@
           />
           ms
         </SettingItem>
-        <SettingItem :setting-key="k.ipv6Test">
+        <SettingItem
+          :setting-key="k.ipv6Test"
+          :when="can('customTestUrl')"
+        >
           <div class="setting-item-label">
             {{ $t('ipv6Test') }}
           </div>
@@ -85,7 +88,10 @@
             v-model="IPv6test"
           />
         </SettingItem>
-        <SettingItem :setting-key="k.independentLatencyTest">
+        <SettingItem
+          :setting-key="k.independentLatencyTest"
+          :when="can('independentLatency')"
+        >
           <div class="setting-item-label">
             {{ $t('independentLatencyTest') }}
             <QuestionMarkCircleIcon
@@ -99,7 +105,7 @@
             v-model="independentLatencyTest"
           />
         </SettingItem>
-        <GroupTestUrlsSettings />
+        <GroupTestUrlsSettings v-if="can('independentLatency')" />
       </div>
     </template>
     <template v-if="hasVisibleProxyStyleItems">
