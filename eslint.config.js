@@ -10,7 +10,7 @@ export default [
 
   {
     name: 'app/files-to-ignore',
-    ignores: ['**/dist/**', '**/dist-ssr/**', '**/coverage/**'],
+    ignores: ['**/dist/**', '**/dist-ssr/**', '**/coverage/**', 'src/api/singbox/daemon/**'],
   },
 
   // 视图层不得自行判断后端类型,也不得直接调 api 层。
@@ -37,7 +37,7 @@ export default [
           patterns: [
             {
               // 只挡后端方言模块;api/geoip、api/latency 是与后端无关的外部服务调用,不受限。
-              group: ['@/api/clash'],
+              group: ['@/api/clash', '@/api/singbox/**'],
               message: '视图层不要直接调后端 api,请走 assembly 对应域的门面。',
             },
           ],
