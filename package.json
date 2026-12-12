@@ -22,6 +22,7 @@
     "test:bench": "node test/bench.mjs",
     "test:mock": "node test/mock-server.mjs",
     "test:setup": "node test/setup.mjs",
+    "test:singbox": "node test/singbox.mjs",
     "test:verify": "node test/verify.mjs",
     "type-check": "vue-tsc --build --force"
   },
