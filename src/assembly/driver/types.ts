@@ -150,7 +150,8 @@ export interface ConfigDriver {
 }
 
 export interface LogsDriver {
-  subscribe(level: string, onBatch: (logs: Log[]) => void): Subscription
+  subscribe(level: string, onBatch: (logs: Log[], reset?: boolean) => void): Subscription
+  clear?(): Promise<void>
 }
 
 export interface ConnectionsDriver {

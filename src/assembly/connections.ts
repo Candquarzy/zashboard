@@ -77,8 +77,9 @@ export const initConnections = () => {
     const reported = (payload.closed ?? []).filter(
       (connection) => !known.has(connection.id) && !currentMap.has(connection.id),
     ) as Connection[]
-    const batch = closed.concat(
-      reported.filter((connection) => !closed.some((item) => item.id === connection.id)),
+    // Prefer a backend's final snapshot over the last active sample.
+    const batch = Array.from(
+      new Map([...closed, ...reported].map((item) => [item.id, item])).values(),
     )
 
     if (batch.length > 0) {

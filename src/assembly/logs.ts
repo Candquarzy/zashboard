@@ -67,7 +67,11 @@ export const initLogs = () => {
     { deep: true },
   )
 
-  const subscription = driver().logs.subscribe(logLevel.value, (batch: Log[]) => {
+  const subscription = driver().logs.subscribe(logLevel.value, (batch: Log[], reset) => {
+    if (reset && !isPaused.value) {
+      pending = []
+      logs.value = []
+    }
     for (const data of batch) {
       if (isPaused.value) {
         seq++
@@ -101,4 +105,10 @@ export const stopLogs = () => {
   cancel?.()
   cancel = undefined
   logs.value = []
+}
+
+export const clearLogs = async () => {
+  const backend = activeBackend.value
+  await driver().logs.clear?.()
+  if (activeBackend.value === backend) logs.value = []
 }

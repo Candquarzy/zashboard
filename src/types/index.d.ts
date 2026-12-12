@@ -1,5 +1,6 @@
-export * from './dae'
+import type { Connection as WireConnection } from '@/api/singbox/daemon/started_service_pb'
 import type { DaeConnectionRawMessage } from './dae'
+export * from './dae'
 
 export type BackendType = 'clash' | 'dae'
 
@@ -147,7 +148,12 @@ export type ClashConnectionRawMessage = {
   }
 }
 
-export type ConnectionRawMessage = ClashConnectionRawMessage | DaeConnectionRawMessage
+// Convert protobuf int64 fields for charts and JSON connection details.
+export type SingboxConnection = {
+  [K in keyof WireConnection]: WireConnection[K] extends bigint ? number : WireConnection[K]
+}
+export type ConnectionRawMessage =
+  ClashConnectionRawMessage | DaeConnectionRawMessage | SingboxConnection
 
 export type Connection = ConnectionRawMessage & {
   downloadSpeed: number
